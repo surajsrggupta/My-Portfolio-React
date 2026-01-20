@@ -1,4 +1,6 @@
-import React from "react";
+import React, {useState, useRef} from "react";
+import emailjs from "@emailjs/browser";
+
 import {
   Github,
   Linkedin,
@@ -11,6 +13,29 @@ import {
 } from "lucide-react";
 
 function Home() {
+
+const form = useRef();
+
+const sendEmail = (e) => {
+  e.preventDefault();
+
+  emailjs
+    .sendForm("service_f0sfvf2", "template_beizgvq", form.current, {
+      publicKey: "AfyOkia2TFBRE3Ev7",
+    })
+    .then(
+      () => {
+        alert("Message Sent Successfully!");
+        e.target.reset();
+      },
+      (error) => {
+        alert("Failed...", error.text);
+      },
+    );
+};
+
+
+
   return (
     <div className="min-h-screen bg-slate-900 text-slate-200 font-sans selection:bg-cyan-500 selection:text-slate-900">
       {/* 1. HERO SECTION (Intro) */}
@@ -133,6 +158,62 @@ function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* 4. CONTACT FORM SECTION */}
+      <section className="container mx-auto px-6 py-20 max-w-4xl">
+        <h3 className="text-2xl font-bold text-slate-100 mb-8 flex items-center gap-2">
+          <span className="text-cyan-400">03.</span> Get In Touch
+        </h3>
+
+        <form
+          ref={form}
+          onSubmit={sendEmail}
+          className="bg-slate-800 p-8 rounded-xl border border-slate-700 shadow-lg"
+        >
+          <div className="mb-6">
+            <label className="block text-slate-400 mb-2 font-mono text-sm">
+              Name
+            </label>
+            <input
+              type="text"
+              name="user_name"
+              required
+              className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-slate-100 focus:border-cyan-400 outline-none transition"
+              placeholder="Tera Naam?"
+            />
+          </div>
+          <div className="mb-6">
+            <label className="block text-slate-400 mb-2 font-mono text-sm">
+              Email
+            </label>
+            <input
+              type="email"
+              name="user_email"
+              required
+              className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-slate-100 focus:border-cyan-400 outline-none transition"
+              placeholder="Tera Email?"
+            />
+          </div>
+          <div className="mb-6">
+            <label className="block text-slate-400 mb-2 font-mono text-sm">
+              Message
+            </label>
+            <textarea
+              name="message"
+              required
+              rows="4"
+              className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-slate-100 focus:border-cyan-400 outline-none transition"
+              placeholder="Kya bolna hai?"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            className="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded transition duration-300"
+          >
+            Send Message
+          </button>
+        </form>
       </section>
 
       {/* 4. FOOTER */}
