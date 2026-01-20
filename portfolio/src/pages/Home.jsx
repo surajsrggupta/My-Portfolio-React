@@ -180,7 +180,7 @@ const sendEmail = (e) => {
               name="user_name"
               required
               className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-slate-100 focus:border-cyan-400 outline-none transition"
-              placeholder="Tera Naam?"
+              placeholder="Enter Your Name"
             />
           </div>
           <div className="mb-6">
@@ -192,7 +192,7 @@ const sendEmail = (e) => {
               name="user_email"
               required
               className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-slate-100 focus:border-cyan-400 outline-none transition"
-              placeholder="Tera Email?"
+              placeholder="Enter Your Email"
             />
           </div>
           <div className="mb-6">
@@ -204,7 +204,7 @@ const sendEmail = (e) => {
               required
               rows="4"
               className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-slate-100 focus:border-cyan-400 outline-none transition"
-              placeholder="Kya bolna hai?"
+              placeholder="Leave Your Message..."
             ></textarea>
           </div>
           <button
